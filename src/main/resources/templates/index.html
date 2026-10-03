@@ -4,9 +4,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Phishing Detector</title>
+    <title>Phishing Sentinel - Advanced AI Cyber Threat Detection</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
 
     <style>
+        :root {
+            --bg-dark: #0B0F19;
+            --bg-card: #111827;
+            --bg-card-hover: #1F2937;
+            --bg-input: #151D2A;
+            --border-color: #1E293B;
+            --border-focus: #38BDF8;
+
+            --text-primary: #F8FAFC;
+            --text-secondary: #94A3B8;
+            --text-muted: #64748B;
+
+            --accent-cyan: #06B6D4;
+            --accent-blue: #3B82F6;
+            --accent-indigo: #6366F1;
+
+            --risk-high: #EF4444;
+            --risk-high-bg: rgba(239, 68, 68, 0.12);
+            --risk-suspicious: #F59E0B;
+            --risk-suspicious-bg: rgba(245, 158, 11, 0.12);
+            --risk-low: #10B981;
+            --risk-low-bg: rgba(16, 185, 129, 0.12);
+
+            --shadow-glow: 0 0 25px rgba(6, 182, 212, 0.15);
+            --shadow-card: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+        }
+
         * {
             box-sizing: border-box;
             margin: 0;
@@ -14,218 +51,845 @@
         }
 
         body {
-            font-family: Arial, sans-serif;
-            background: #0b1120;
-            color: #e5e7eb;
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-dark);
+            background-image:
+                radial-gradient(at 0% 0%, rgba(6, 182, 212, 0.08) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(99, 102, 241, 0.08) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: var(--text-primary);
             min-height: 100vh;
+            padding: 24px;
             display: flex;
-            justify-content: center;
+            flex-direction: column;
             align-items: center;
-            padding: 30px;
         }
 
-        .container {
+        .app-container {
             width: 100%;
-            max-width: 900px;
-            background: #111827;
-            border: 1px solid #1f2937;
-            border-radius: 16px;
-            padding: 35px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
-        }
-
-        h1 {
-            text-align: center;
-            color: #38bdf8;
-            margin-bottom: 10px;
-        }
-
-        .subtitle {
-            text-align: center;
-            color: #9ca3af;
-            margin-bottom: 25px;
-        }
-
-        .top-actions {
+            max-width: 1120px;
             display: flex;
-            justify-content: flex-end;
-            margin-bottom: 20px;
+            flex-direction: column;
+            gap: 24px;
         }
 
-        .history-button {
-            display: inline-block;
-            padding: 10px 16px;
-            background: #1f2937;
-            color: #38bdf8;
-            border: 1px solid #374151;
-            border-radius: 8px;
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(17, 24, 39, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            padding: 16px 28px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
             text-decoration: none;
+        }
+
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.4);
+        }
+
+        .brand-title {
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(to right, #38BDF8, #818CF8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-badge {
+            font-size: 11px;
+            font-weight: 700;
+            background: rgba(6, 182, 212, 0.15);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+            padding: 2px 8px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
             font-size: 14px;
-            font-weight: bold;
-            transition: 0.2s;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
         }
 
-        .history-button:hover {
-            background: #273449;
-            border-color: #38bdf8;
+        .nav-btn:hover {
+            background: var(--bg-card-hover);
+            color: var(--text-primary);
+            border-color: var(--border-focus);
+            transform: translateY(-1px);
         }
 
+        .nav-btn-primary {
+            background: linear-gradient(135deg, #0EA5E9, #2563EB);
+            color: white;
+            border: none;
+        }
+
+        .nav-btn-primary:hover {
+            background: linear-gradient(135deg, #0284C7, #1D4ED8);
+            box-shadow: 0 0 15px rgba(14, 165, 233, 0.4);
+        }
+
+        /* Hero / Scanner Section */
+        .hero-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 40px 32px;
+            text-align: center;
+            box-shadow: var(--shadow-card);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+        }
+
+        .hero-title {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .hero-subtitle {
+            color: var(--text-secondary);
+            font-size: 16px;
+            max-width: 650px;
+            margin: 0 auto 32px auto;
+        }
+
+        /* Search Form */
+        .search-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 6px 8px 6px 16px;
+            gap: 12px;
+            transition: all 0.2s ease;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .search-box:focus-within {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.2), inset 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .search-icon {
+            font-size: 18px;
+            color: var(--text-muted);
+        }
+
+        .search-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text-primary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 15px;
+            padding: 10px 0;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .input-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+        }
+
+        .icon-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            padding: 12px 24px;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 15px rgba(6, 182, 212, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(6, 182, 212, 0.4);
+        }
+
+        /* Preset Chips */
+        .preset-container {
+            margin-top: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .preset-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .preset-chip {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .preset-chip:hover {
+            border-color: var(--accent-cyan);
+            color: var(--text-primary);
+            background: var(--bg-card-hover);
+        }
+
+        .chip-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .chip-danger {
+            background: var(--risk-high);
+        }
+
+        .chip-warning {
+            background: var(--risk-suspicious);
+        }
+
+        .chip-safe {
+            background: var(--risk-low);
+        }
+
+        /* Error Alert */
+        .error-banner {
+            background: var(--risk-high-bg);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: var(--radius-md);
+            padding: 14px 20px;
+            color: #FCA5A5;
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Stats Cards Row */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 12px;
-            margin-bottom: 25px;
+            gap: 16px;
         }
 
         .stat-card {
-            background: #1f2937;
-            border: 1px solid #374151;
-            border-radius: 10px;
-            padding: 18px;
-            text-align: center;
-        }
-
-        .stat-card h3 {
-            font-size: 14px;
-            color: #9ca3af;
-            margin-bottom: 10px;
-        }
-
-        .stat-card p {
-            font-size: 28px;
-            font-weight: bold;
-            color: #38bdf8;
-        }
-
-        .high-card p {
-            color: #f87171;
-        }
-
-        .suspicious-card p {
-            color: #facc15;
-        }
-
-        .low-card p {
-            color: #4ade80;
-        }
-
-        .form-group {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 20px;
             display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: var(--shadow-card);
+            transition: all 0.2s ease;
+        }
+
+        .stat-card:hover {
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .stat-icon-wrapper {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .stat-total .stat-icon-wrapper {
+            background: rgba(56, 189, 248, 0.15);
+            color: #38BDF8;
+        }
+
+        .stat-high .stat-icon-wrapper {
+            background: var(--risk-high-bg);
+            color: var(--risk-high);
+        }
+
+        .stat-suspicious .stat-icon-wrapper {
+            background: var(--risk-suspicious-bg);
+            color: var(--risk-suspicious);
+        }
+
+        .stat-low .stat-icon-wrapper {
+            background: var(--risk-low-bg);
+            color: var(--risk-low);
+        }
+
+        .stat-info h4 {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stat-number {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1;
+        }
+
+        /* Detailed Scan Results Section */
+        .result-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            box-shadow: var(--shadow-card);
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .result-title-group h2 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
             gap: 10px;
         }
 
-        input {
-            flex: 1;
-            padding: 14px;
-            border-radius: 8px;
-            border: 1px solid #374151;
-            background: #1f2937;
-            color: white;
-            font-size: 16px;
+        .result-url {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            color: var(--accent-cyan);
+            word-break: break-all;
+            margin-top: 6px;
         }
 
-        input:focus {
-            outline: none;
-            border-color: #38bdf8;
+        .badge-risk {
+            padding: 8px 16px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
-        button {
-            padding: 14px 24px;
-            border: none;
-            border-radius: 8px;
-            background: #0ea5e9;
-            color: white;
-            font-size: 16px;
-            cursor: pointer;
+        .badge-high {
+            background: var(--risk-high-bg);
+            color: var(--risk-high);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            box-shadow: 0 0 15px rgba(239, 68, 68, 0.2);
         }
 
-        button:hover {
-            background: #0284c7;
+        .badge-suspicious {
+            background: var(--risk-suspicious-bg);
+            color: var(--risk-suspicious);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            box-shadow: 0 0 15px rgba(245, 158, 11, 0.2);
         }
 
-        .result-card {
-            margin-top: 30px;
-            background: #1f2937;
-            border-radius: 12px;
-            padding: 25px;
+        .badge-low {
+            background: var(--risk-low-bg);
+            color: var(--risk-low);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
         }
 
-        .result-card h2 {
-            margin-bottom: 20px;
-            color: #f9fafb;
+        /* Layout Grid inside Result */
+        .result-body-grid {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 28px;
         }
 
-        .info {
+        /* Gauge Column */
+        .gauge-card {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .gauge-container {
+            position: relative;
+            width: 160px;
+            height: 160px;
+        }
+
+        .gauge-svg {
+            transform: rotate(-90deg);
+            width: 100%;
+            height: 100%;
+        }
+
+        .gauge-bg {
+            fill: none;
+            stroke: var(--border-color);
+            stroke-width: 10;
+        }
+
+        .gauge-progress {
+            fill: none;
+            stroke-width: 10;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 1s ease-in-out;
+        }
+
+        .gauge-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .gauge-score {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1;
+        }
+
+        .gauge-subtext {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
+            font-weight: 600;
+        }
+
+        /* Details & Reasons Column */
+        .details-card {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .section-subtitle {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-secondary);
             margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
-        .label {
-            font-weight: bold;
-            color: #93c5fd;
+        .reasons-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
         }
 
-        .risk-high {
-            color: #f87171;
-            font-weight: bold;
+        .reason-item {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--accent-cyan);
+            border-radius: var(--radius-sm);
+            padding: 12px 16px;
+            font-size: 14px;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
 
-        .risk-suspicious {
-            color: #facc15;
-            font-weight: bold;
+        .reason-high {
+            border-left-color: var(--risk-high);
         }
 
-        .risk-low {
-            color: #4ade80;
-            font-weight: bold;
+        .reason-suspicious {
+            border-left-color: var(--risk-suspicious);
         }
 
-        .reasons {
+        .reason-low {
+            border-left-color: var(--risk-low);
+        }
+
+        .advice-box {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px dashed var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .advice-box strong {
+            color: var(--text-primary);
+        }
+
+        .result-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        /* Recent Activity Table Widget */
+        .recent-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 24px 32px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .recent-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table.cyber-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 14px;
+        }
+
+        table.cyber-table th {
+            background: var(--bg-input);
+            color: var(--text-muted);
+            font-weight: 600;
+            padding: 12px 16px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        table.cyber-table td {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        table.cyber-table tr:hover td {
+            background: var(--bg-input);
+        }
+
+        .url-text {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: var(--accent-cyan);
+            max-width: 400px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            display: block;
+        }
+
+        .pill-sm {
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        /* Security Knowledge Accordion */
+        .kb-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .kb-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
             margin-top: 20px;
         }
 
-        .reasons h3 {
-            margin-bottom: 10px;
+        .kb-card {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            transition: all 0.2s;
         }
 
-        .reasons ul {
-            padding-left: 22px;
+        .kb-card:hover {
+            border-color: var(--accent-cyan);
         }
 
-        .reasons li {
+        .kb-card h4 {
+            font-size: 16px;
+            color: var(--accent-cyan);
             margin-bottom: 8px;
-            color: #d1d5db;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .kb-card p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* Modal styling */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(5px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+
+        .modal-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            width: 90%;
+            max-width: 600px;
+            padding: 28px;
+            box-shadow: var(--shadow-card);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .modal-body code {
+            background: var(--bg-input);
+            border: 1px solid var(--border-color);
+            padding: 16px;
+            border-radius: var(--radius-md);
+            display: block;
+            white-space: pre-wrap;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            color: #A5F3FC;
+            max-height: 350px;
+            overflow-y: auto;
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--bg-card);
+            border: 1px solid var(--accent-cyan);
+            color: var(--text-primary);
+            padding: 14px 20px;
+            border-radius: var(--radius-md);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
         }
 
         .footer {
             text-align: center;
-            margin-top: 25px;
-            color: #6b7280;
+            color: var(--text-muted);
             font-size: 13px;
+            padding: 20px 0;
         }
 
-        @media (max-width: 750px) {
+        /* Responsive Breakpoints */
+        @media (max-width: 900px) {
             .stats-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
-        }
 
-        @media (max-width: 650px) {
-            .form-group {
-                flex-direction: column;
+            .result-body-grid {
+                grid-template-columns: 1fr;
             }
 
-            button {
-                width: 100%;
-            }
-
-            .top-actions {
-                justify-content: center;
+            .kb-grid {
+                grid-template-columns: 1fr;
             }
         }
 
-        @media (max-width: 420px) {
+        @media (max-width: 600px) {
             .stats-grid {
                 grid-template-columns: 1fr;
+            }
+
+            .navbar {
+                flex-direction: column;
+                gap: 16px;
+                align-items: stretch;
+            }
+
+            .nav-actions {
+                justify-content: space-between;
+            }
+
+            .hero-section {
+                padding: 24px 16px;
+            }
+
+            .search-box {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .submit-btn {
+                width: 100%;
+                justify-content: center;
             }
         }
     </style>
@@ -233,103 +897,369 @@
 
 <body>
 
-    <div class="container">
+    <div class="app-container">
 
-        <h1>🛡 Phishing Detection System</h1>
-
-        <p class="subtitle">
-            Analyze suspicious URLs and identify possible phishing threats.
-        </p>
-
-        <div class="top-actions">
-            <a href="/history" class="history-button">
-                View Scan History →
+        <!-- Top Navigation -->
+        <nav class="navbar">
+            <a href="/" class="brand">
+                <div class="brand-icon">🛡️</div>
+                <div>
+                    <span class="brand-title">Phishing Sentinel</span>
+                    <span class="brand-badge">v2.0 PRO</span>
+                </div>
             </a>
-        </div>
 
+            <div class="nav-actions">
+                <a href="/history" class="nav-btn">
+                    📊 View Scan History (<span th:text="${totalScans}">0</span>)
+                </a>
+            </div>
+        </nav>
+
+        <!-- Hero & Scanner Input Section -->
+        <section class="hero-section">
+            <h1 class="hero-title">Real-Time Cyber Threat & Phishing Inspector</h1>
+            <p class="hero-subtitle">
+                Analyze suspicious URLs with heuristic pattern recognition, TLD reputation scoring, and domain fraud
+                indicators.
+            </p>
+
+            <div class="search-container">
+                <form action="/check" method="post" id="scanForm">
+                    <div class="search-box">
+                        <span class="search-icon">🌐</span>
+                        <input type="url" name="url" id="urlInput" class="search-input"
+                            placeholder="Enter target URL (e.g., https://secure-bank-login.com)" th:value="${url}"
+                            required autocomplete="off">
+
+                        <div class="input-actions">
+                            <button type="button" class="icon-btn" onclick="clearInput()" title="Clear text">✖</button>
+                            <button type="button" class="icon-btn" onclick="pasteClipboard()"
+                                title="Paste from clipboard">📋</button>
+                            <button type="submit" class="submit-btn">
+                                🔍 Analyze Threat
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Quick Demo Presets -->
+                <div class="preset-container">
+                    <span class="preset-label">Test Quick Demos:</span>
+
+                    <button type="button" class="preset-chip"
+                        onclick="loadPreset('http://paypal-security-verify.xyz/login')">
+                        <span class="chip-dot chip-danger"></span> Phishing Demo (.xyz)
+                    </button>
+
+                    <button type="button" class="preset-chip" onclick="loadPreset('http://192.168.1.1/account-update')">
+                        <span class="chip-dot chip-warning"></span> IP Host Demo
+                    </button>
+
+                    <button type="button" class="preset-chip" onclick="loadPreset('http://bit.ly/bank-security-check')">
+                        <span class="chip-dot chip-warning"></span> URL Shortener
+                    </button>
+
+                    <button type="button" class="preset-chip" onclick="loadPreset('https://github.com')">
+                        <span class="chip-dot chip-safe"></span> Safe Website
+                    </button>
+                </div>
+
+                <!-- Error Display -->
+                <div class="error-banner" th:if="${error != null}">
+                    <span>⚠️</span>
+                    <span th:text="${error}">An error occurred while validating the URL.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Threat Statistics Dashboard Row -->
         <div class="stats-grid">
-
-            <div class="stat-card">
-                <h3>Total Scans</h3>
-                <p th:text="${totalScans}">0</p>
+            <div class="stat-card stat-total">
+                <div class="stat-icon-wrapper">📁</div>
+                <div class="stat-info">
+                    <h4>Total Inspections</h4>
+                    <div class="stat-number" th:text="${totalScans}">0</div>
+                </div>
             </div>
 
-            <div class="stat-card high-card">
-                <h3>High Risk</h3>
-                <p th:text="${highRisk}">0</p>
+            <div class="stat-card stat-high">
+                <div class="stat-icon-wrapper">🚨</div>
+                <div class="stat-info">
+                    <h4>High Risk Detected</h4>
+                    <div class="stat-number" th:text="${highRisk}">0</div>
+                </div>
             </div>
 
-            <div class="stat-card suspicious-card">
-                <h3>Suspicious</h3>
-                <p th:text="${suspicious}">0</p>
+            <div class="stat-card stat-suspicious">
+                <div class="stat-icon-wrapper">⚠️</div>
+                <div class="stat-info">
+                    <h4>Suspicious URLs</h4>
+                    <div class="stat-number" th:text="${suspicious}">0</div>
+                </div>
             </div>
 
-            <div class="stat-card low-card">
-                <h3>Low Risk</h3>
-                <p th:text="${lowRisk}">0</p>
+            <div class="stat-card stat-low">
+                <div class="stat-icon-wrapper">🛡️</div>
+                <div class="stat-info">
+                    <h4>Low Risk / Safe</h4>
+                    <div class="stat-number" th:text="${lowRisk}">0</div>
+                </div>
             </div>
-
         </div>
 
-        <form action="/check" method="post">
+        <!-- Comprehensive Analysis Result View -->
+        <section class="result-section" th:if="${result != null}">
+            <div class="result-header">
+                <div class="result-title-group">
+                    <h2>
+                        Threat Assessment Report
+                    </h2>
+                    <div class="result-url" id="reportUrl" th:text="${url}">https://example.com</div>
+                </div>
 
-            <div class="form-group">
-
-                <input type="text" name="url" placeholder="Enter URL e.g. https://example.com" required>
-
-                <button type="submit">
-                    Analyze
-                </button>
-
+                <div class="badge-risk"
+                    th:classappend="${result == 'High Risk'} ? 'badge-high' : (${result == 'Suspicious'} ? 'badge-suspicious' : 'badge-low')">
+                    <span
+                        th:text="${result == 'High Risk'} ? '🚨 HIGH RISK PHISHING' : (${result == 'Suspicious'} ? '⚠️ SUSPICIOUS' : '🛡️ LOW RISK SAFE')"></span>
+                </div>
             </div>
 
-        </form>
+            <div class="result-body-grid">
+                <!-- Circular Risk Gauge Card -->
+                <div class="gauge-card">
+                    <div class="gauge-container">
+                        <svg class="gauge-svg" viewBox="0 0 100 100">
+                            <circle class="gauge-bg" cx="50" cy="50" r="40"></circle>
+                            <circle class="gauge-progress" id="gaugeArc" cx="50" cy="50" r="40"
+                                th:style="'stroke-dasharray: 251.2; stroke-dashoffset: ' + ${(100 - riskPercentage) * 2.512} + '; stroke: ' + (${result == 'High Risk'} ? '#EF4444' : (${result == 'Suspicious'} ? '#F59E0B' : '#10B981'))">
+                            </circle>
+                        </svg>
+                        <div class="gauge-text">
+                            <div class="gauge-score" th:text="${score} + '/10'">0/10</div>
+                            <div class="gauge-subtext" th:text="${riskPercentage} + '% Threat Score'">0% Risk</div>
+                        </div>
+                    </div>
+                </div>
 
-        <div class="result-card" th:if="${result != null}">
+                <!-- Detection Reasons & Security Guidance -->
+                <div class="details-card">
+                    <div>
+                        <div class="section-subtitle">
+                            <span>🔍</span> Heuristic Threat Triggers
+                        </div>
 
-            <h2>Analysis Result</h2>
+                        <ul class="reasons-list">
+                            <li class="reason-item"
+                                th:classappend="${result == 'High Risk'} ? 'reason-high' : (${result == 'Suspicious'} ? 'reason-suspicious' : 'reason-low')"
+                                th:each="reason : ${reasons}">
+                                <span>⚡</span>
+                                <span th:text="${reason}">Sample detection reason</span>
+                            </li>
+                        </ul>
+                    </div>
 
-            <div class="info">
-                <span class="label">URL:</span>
-                <span th:text="${url}"></span>
+                    <div class="advice-box">
+                        <strong>🛡️ Security Recommendation:</strong>
+                        <span th:if="${result == 'High Risk'}">
+                            This URL exhibits high-risk phishing markers. <strong>Do NOT click links or enter
+                                passwords</strong> on this page. Consider reporting this URL to PhishTank or Google Safe
+                            Browsing.
+                        </span>
+                        <span th:if="${result == 'Suspicious'}">
+                            Proceed with extreme caution. Check domain spelling carefully for typosquatting before
+                            entering sensitive information.
+                        </span>
+                        <span th:if="${result == 'Low Risk'}">
+                            No immediate heuristic threat flags were triggered. However, always verify domain
+                            authenticity before logging in.
+                        </span>
+                    </div>
+
+                    <div class="result-actions">
+                        <button type="button" class="nav-btn" onclick="copyReportSummary()">
+                            📋 Copy Report Summary
+                        </button>
+                        <button type="button" class="nav-btn" onclick="openJsonModal()">
+                            💻 View Raw JSON Output
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Activity Feed Widget -->
+        <section class="recent-section" th:if="${recentScans != null and !recentScans.isEmpty()}">
+            <div class="recent-header">
+                <h3
+                    style="font-size: 18px; font-weight: 700; color: var(--text-primary); display: flex; align-items: center; gap: 8px;">
+                    <span>🕒</span> Recent Scan Stream
+                </h3>
+                <a href="/history" class="nav-btn" style="font-size: 13px; padding: 6px 12px;">
+                    View All History →
+                </a>
             </div>
 
-            <div class="info">
-                <span class="label">Risk Score:</span>
-                <span th:text="${score}"></span>
+            <div class="table-responsive">
+                <table class="cyber-table">
+                    <thead>
+                        <tr>
+                            <th>Target URL</th>
+                            <th>Risk Score</th>
+                            <th>Classification</th>
+                            <th>Scanned Time</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="scan : ${recentScans}">
+                            <td>
+                                <span class="url-text" th:text="${scan.url}">https://example.com</span>
+                            </td>
+                            <td th:text="${scan.score} + ' / 10'">0 / 10</td>
+                            <td>
+                                <span class="pill-sm"
+                                    th:classappend="${scan.riskLevel == 'High Risk'} ? 'badge-high' : (${scan.riskLevel == 'Suspicious'} ? 'badge-suspicious' : 'badge-low')"
+                                    th:text="${scan.riskLevel}">Low Risk</span>
+                            </td>
+                            <td th:text="${#temporals.format(scan.scannedAt, 'yyyy-MM-dd HH:mm')}">Just now</td>
+                            <td>
+                                <button type="button" class="icon-btn" th:onclick="loadPreset([[${scan.url}]])"
+                                    title="Re-scan this URL">
+                                    🔄
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
+        </section>
 
-            <div class="info">
+        <!-- Threat Knowledge Base Cards -->
+        <section class="kb-section">
+            <h3 style="font-size: 20px; font-weight: 700; color: var(--text-primary); text-align: center;">
+                💡 Cyber Security Threat Indicators
+            </h3>
 
-                <span class="label">Risk Level:</span>
-
-                <span th:text="${result}" th:classappend="
-                    ${result == 'High Risk'} ? 'risk-high' :
-                    (${result == 'Suspicious'} ? 'risk-suspicious' : 'risk-low')
-                ">
-                </span>
-
+            <div class="kb-grid">
+                <div class="kb-card">
+                    <h4>🔒 HTTP vs HTTPS Protocol</h4>
+                    <p>Legitimate login and banking portals mandate TLS/SSL encryption (https://). Plain HTTP URLs
+                        transmit credentials in unencrypted cleartext.</p>
+                </div>
+                <div class="kb-card">
+                    <h4>🔗 Suspicious Subdomain Stacking</h4>
+                    <p>Phishers often craft confusing subdomains like
+                        <code>paypal.com.verify-security-account.xyz</code> to trick users into trusting fake hostnames.
+                    </p>
+                </div>
+                <div class="kb-card">
+                    <h4>🌐 IP Address Hostnames</h4>
+                    <p>Legitimate commercial services use branded domain names rather than raw IP addresses like
+                        <code>http://192.168.1.1</code> for public logins.
+                    </p>
+                </div>
             </div>
+        </section>
 
-            <div class="reasons">
-
-                <h3>Detection Reasons</h3>
-
-                <ul>
-                    <li th:each="reason : ${reasons}" th:text="${reason}">
-                    </li>
-                </ul>
-
-            </div>
-
-        </div>
-
-        <div class="footer">
-            Phishing Detector Version 1.0
-        </div>
+        <footer class="footer">
+            Phishing Sentinel Security Suite &bull; Real-Time Automated Threat Intelligence Engine
+        </footer>
 
     </div>
 
+    <!-- JSON Modal -->
+    <div class="modal-overlay" id="jsonModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 style="color: var(--accent-cyan); font-size: 18px;">Developer JSON Payload</h3>
+                <button type="button" class="icon-btn" onclick="closeJsonModal()">✖</button>
+            </div>
+            <div class="modal-body">
+                <code id="jsonCodeBlock"></code>
+            </div>
+            <div style="margin-top: 16px; text-align: right;">
+                <button type="button" class="nav-btn nav-btn-primary" onclick="copyJsonText()">Copy JSON</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Popup -->
+    <div class="toast" id="toast">
+        <span id="toastIcon">ℹ️</span>
+        <span id="toastMsg">Notification message</span>
+    </div>
+
+    <script th:inline="javascript">
+        /* JavaScript Client Logic */
+        const currentResult = /*[[${result}]]*/ null;
+        const currentUrl = /*[[${url}]]*/ null;
+        const currentScore = /*[[${score}]]*/ 0;
+        const currentPercentage = /*[[${riskPercentage}]]*/ 0;
+        const currentReasons = /*[[${reasons}]]*/[];
+
+        function clearInput() {
+            document.getElementById('urlInput').value = '';
+            document.getElementById('urlInput').focus();
+        }
+
+        async function pasteClipboard() {
+            try {
+                const text = await navigator.clipboard.readText();
+                if (text) {
+                    document.getElementById('urlInput').value = text.trim();
+                    showToast('📋 Pasted URL from clipboard');
+                }
+            } catch (err) {
+                showToast('⚠️ Could not access clipboard');
+            }
+        }
+
+        function loadPreset(url) {
+            document.getElementById('urlInput').value = url;
+            document.getElementById('scanForm').submit();
+        }
+
+        function showToast(msg, icon = 'ℹ️') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').innerText = msg;
+            document.getElementById('toastIcon').innerText = icon;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function copyReportSummary() {
+            if (!currentUrl) return;
+            const summary = `🛡️ Phishing Sentinel Threat Report\nURL: ${currentUrl}\nRisk Level: ${currentResult}\nScore: ${currentScore}/10 (${currentPercentage}%)\nKey Reasons:\n` + currentReasons.map(r => ` - ${r}`).join('\n');
+            navigator.clipboard.writeText(summary);
+            showToast('📋 Report summary copied to clipboard!', '✅');
+        }
+
+        function openJsonModal() {
+            const jsonModal = document.getElementById('jsonModal');
+            const codeBlock = document.getElementById('jsonCodeBlock');
+            const data = {
+                url: currentUrl,
+                score: currentScore,
+                riskPercentage: currentPercentage,
+                riskLevel: currentResult,
+                reasons: currentReasons,
+                timestamp: new Date().toISOString()
+            };
+            codeBlock.innerText = JSON.stringify(data, null, 2);
+            jsonModal.style.display = 'flex';
+        }
+
+        function closeJsonModal() {
+            document.getElementById('jsonModal').style.display = 'none';
+        }
+
+        function copyJsonText() {
+            const text = document.getElementById('jsonCodeBlock').innerText;
+            navigator.clipboard.writeText(text);
+            showToast('💻 JSON payload copied!', '✅');
+        }
+    </script>
 </body>
 
 </html>
