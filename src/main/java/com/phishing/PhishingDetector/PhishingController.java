@@ -23,7 +23,10 @@ public class PhishingController {
     }
 
     @GetMapping("/")
-    public String home() {
+    public String home(Model model) {
+
+        addStatistics(model);
+
         return "index";
     }
 
@@ -38,6 +41,8 @@ public class PhishingController {
         model.addAttribute("score", result.getScore());
         model.addAttribute("result", result.getRiskLevel());
         model.addAttribute("reasons", result.getReasons());
+
+        addStatistics(model);
 
         return "index";
     }
@@ -58,5 +63,29 @@ public class PhishingController {
         scanHistoryRepository.deleteAll();
 
         return "redirect:/history";
+    }
+
+    private void addStatistics(Model model) {
+
+        List<ScanHistory> history = scanHistoryRepository.findAll();
+
+        long totalScans = history.size();
+
+        long highRisk = history.stream()
+                .filter(scan -> "High Risk".equals(scan.getRiskLevel()))
+                .count();
+
+        long suspicious = history.stream()
+                .filter(scan -> "Suspicious".equals(scan.getRiskLevel()))
+                .count();
+
+        long lowRisk = history.stream()
+                .filter(scan -> "Low Risk".equals(scan.getRiskLevel()))
+                .count();
+
+        model.addAttribute("totalScans", totalScans);
+        model.addAttribute("highRisk", highRisk);
+        model.addAttribute("suspicious", suspicious);
+        model.addAttribute("lowRisk", lowRisk);
     }
 }

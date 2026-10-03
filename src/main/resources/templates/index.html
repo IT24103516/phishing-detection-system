@@ -26,7 +26,7 @@
 
         .container {
             width: 100%;
-            max-width: 850px;
+            max-width: 900px;
             background: #111827;
             border: 1px solid #1f2937;
             border-radius: 16px;
@@ -43,7 +43,70 @@
         .subtitle {
             text-align: center;
             color: #9ca3af;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
+        }
+
+        .top-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+
+        .history-button {
+            display: inline-block;
+            padding: 10px 16px;
+            background: #1f2937;
+            color: #38bdf8;
+            border: 1px solid #374151;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .history-button:hover {
+            background: #273449;
+            border-color: #38bdf8;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: #1f2937;
+            border: 1px solid #374151;
+            border-radius: 10px;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 14px;
+            color: #9ca3af;
+            margin-bottom: 10px;
+        }
+
+        .stat-card p {
+            font-size: 28px;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        .high-card p {
+            color: #f87171;
+        }
+
+        .suspicious-card p {
+            color: #facc15;
+        }
+
+        .low-card p {
+            color: #4ade80;
         }
 
         .form-group {
@@ -139,6 +202,32 @@
             color: #6b7280;
             font-size: 13px;
         }
+
+        @media (max-width: 750px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 650px) {
+            .form-group {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+
+            .top-actions {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 
@@ -151,6 +240,36 @@
         <p class="subtitle">
             Analyze suspicious URLs and identify possible phishing threats.
         </p>
+
+        <div class="top-actions">
+            <a href="/history" class="history-button">
+                View Scan History →
+            </a>
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <h3>Total Scans</h3>
+                <p th:text="${totalScans}">0</p>
+            </div>
+
+            <div class="stat-card high-card">
+                <h3>High Risk</h3>
+                <p th:text="${highRisk}">0</p>
+            </div>
+
+            <div class="stat-card suspicious-card">
+                <h3>Suspicious</h3>
+                <p th:text="${suspicious}">0</p>
+            </div>
+
+            <div class="stat-card low-card">
+                <h3>Low Risk</h3>
+                <p th:text="${lowRisk}">0</p>
+            </div>
+
+        </div>
 
         <form action="/check" method="post">
 
@@ -181,6 +300,7 @@
             </div>
 
             <div class="info">
+
                 <span class="label">Risk Level:</span>
 
                 <span th:text="${result}" th:classappend="
@@ -188,6 +308,7 @@
                     (${result == 'Suspicious'} ? 'risk-suspicious' : 'risk-low')
                 ">
                 </span>
+
             </div>
 
             <div class="reasons">
