@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan History</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1120;
+            color: white;
+            padding: 40px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #9ca3af;
+            margin-bottom: 25px;
+        }
+
+        .top-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .back-link {
+            color: #38bdf8;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        .clear-button {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .clear-button:hover {
+            background: #b91c1c;
+        }
+
+        .summary-card {
+            background: #111827;
+            border: 1px solid #374151;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 25px;
+        }
+
+        .summary-card h3 {
+            margin-top: 0;
+            color: #93c5fd;
+        }
+
+        .summary-value {
+            font-size: 28px;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #111827;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th,
+        td {
+            padding: 14px;
+            border: 1px solid #374151;
+            text-align: left;
+        }
+
+        th {
+            background: #1f2937;
+            color: #93c5fd;
+        }
+
+        td {
+            color: #e5e7eb;
+        }
+
+        tr:hover {
+            background: #172033;
+        }
+
+        .high {
+            color: #f87171;
+            font-weight: bold;
+        }
+
+        .suspicious {
+            color: #facc15;
+            font-weight: bold;
+        }
+
+        .low {
+            color: #4ade80;
+            font-weight: bold;
+        }
+
+        .empty-message {
+            margin-top: 30px;
+            padding: 20px;
+            background: #111827;
+            border: 1px solid #374151;
+            border-radius: 10px;
+            color: #9ca3af;
+            text-align: center;
+        }
+
+        .url-cell {
+            word-break: break-all;
+        }
+
+        .footer {
+            margin-top: 30px;
+            color: #6b7280;
+            font-size: 13px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Scan History</h1>
+
+        <p class="subtitle">
+            Review previously analyzed URLs and their phishing risk results.
+        </p>
+
+        <div class="top-actions">
+
+            <a class="back-link" href="/">
+                ← Back to Scanner
+            </a>
+
+            <form action="/history/clear" method="post" th:if="${history != null and !history.isEmpty()}">
+
+                <button class="clear-button" type="submit"
+                    onclick="return confirm('Are you sure you want to clear all scan history?')">
+
+                    Clear History
+
+                </button>
+
+            </form>
+
+        </div>
+
+        <div class="summary-card" th:if="${history != null and !history.isEmpty()}">
+
+            <h3>Total Scans</h3>
+
+            <div class="summary-value" th:text="${history.size()}">
+                0
+            </div>
+
+        </div>
+
+        <table th:if="${history != null and !history.isEmpty()}">
+
+            <thead>
+
+                <tr>
+                    <th>ID</th>
+                    <th>URL</th>
+                    <th>Score</th>
+                    <th>Risk Level</th>
+                    <th>Scanned At</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr th:each="item : ${history}">
+
+                    <td th:text="${item.id}"></td>
+
+                    <td class="url-cell" th:text="${item.url}">
+                    </td>
+
+                    <td th:text="${item.score}"></td>
+
+                    <td>
+
+                        <span th:text="${item.riskLevel}" th:classappend="
+                        ${item.riskLevel == 'High Risk'} ? 'high' :
+                        (${item.riskLevel == 'Suspicious'} ? 'suspicious' : 'low')
+                    ">
+                        </span>
+
+                    </td>
+
+                    <td th:text="${item.scannedAt}"></td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+        <div class="empty-message" th:if="${history == null or history.isEmpty()}">
+
+            No scan history available yet.
+
+        </div>
+
+        <div class="footer">
+            Phishing Detection System - Scan History
+        </div>
+
+    </div>
+
+</body>
+
+</html>

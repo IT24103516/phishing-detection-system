@@ -10,6 +10,12 @@ import java.util.regex.Pattern;
 @Service
 public class PhishingService {
 
+    private final ScanHistoryRepository scanHistoryRepository;
+
+    public PhishingService(ScanHistoryRepository scanHistoryRepository) {
+        this.scanHistoryRepository = scanHistoryRepository;
+    }
+
     public AnalysisResult analyze(String url) {
 
         int score = 0;
@@ -97,6 +103,11 @@ public class PhishingService {
         } else {
             riskLevel = "Low Risk";
         }
+
+        // Save scan result to database
+        ScanHistory history = new ScanHistory(url, score, riskLevel);
+
+        scanHistoryRepository.save(history);
 
         return new AnalysisResult(score, riskLevel, reasons);
     }

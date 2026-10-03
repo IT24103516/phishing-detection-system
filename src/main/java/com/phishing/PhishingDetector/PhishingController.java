@@ -6,13 +6,20 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import java.util.List;
+
 @Controller
 public class PhishingController {
 
     private final PhishingService phishingService;
+    private final ScanHistoryRepository scanHistoryRepository;
 
-    public PhishingController(PhishingService phishingService) {
+    public PhishingController(
+            PhishingService phishingService,
+            ScanHistoryRepository scanHistoryRepository) {
+
         this.phishingService = phishingService;
+        this.scanHistoryRepository = scanHistoryRepository;
     }
 
     @GetMapping("/")
@@ -21,10 +28,11 @@ public class PhishingController {
     }
 
     @PostMapping("/check")
-    public String checkUrl(@RequestParam String url, Model model) {
+    public String checkUrl(
+            @RequestParam String url,
+            Model model) {
 
-        PhishingService.AnalysisResult result =
-                phishingService.analyze(url);
+        PhishingService.AnalysisResult result = phishingService.analyze(url);
 
         model.addAttribute("url", url);
         model.addAttribute("score", result.getScore());
@@ -32,5 +40,23 @@ public class PhishingController {
         model.addAttribute("reasons", result.getReasons());
 
         return "index";
+    }
+
+    @GetMapping("/history")
+    public String history(Model model) {
+
+        List<ScanHistory> history = scanHistoryRepository.findAll();
+
+        model.addAttribute("history", history);
+
+        return "history";
+    }
+
+    @PostMapping("/history/clear")
+    public String clearHistory() {
+
+        scanHistoryRepository.deleteAll();
+
+        return "redirect:/history";
     }
 }
